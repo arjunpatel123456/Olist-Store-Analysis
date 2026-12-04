@@ -1,16 +1,37 @@
 # Olist Store Analysis
 
-I first worked on the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) during my data analytics bootcamp. This nine-page Power BI report follows 99,441 orders from September 2016 to August 2018. It looks at which orders arrived late, where sellers missed handover deadlines, and how customers rated the experience.
+I wanted to find out where an online marketplace loses its customers, so I followed orders from checkout to review. I first worked on the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) on my data analytics bootcamp in 2024. This nine-page Power BI report covers 99,441 orders from September 2016 to August 2018.
 
 [View the report PDF](Olist%20Store%20Analysis.pdf) · [Open the Power BI file](Olist%20Store%20Analysis.pbix) · [Read the findings guide](docs/findings-guide.md)
 
 ![Overview page](images/01-overview.png)
 
-## Delivery and reviews
+## What I found
 
-**93.23%** of delivered orders with both delivery dates arrived on time. Low ratings were much more common on late orders (about **62%** received 1 or 2 stars) than on orders that arrived on time (about **9%**). Orders with a missed seller handover deadline were late **20.8%** of the time, compared with **5.4%** when sellers met it. The report explores how those patterns vary by delivery distance, order composition and review theme.
+Olist tells customers to expect delivery in about 24 days, and the typical order turns up in about 12. Most orders arrive early, so reviews are good: 4.09 out of 5 on average.
 
-## Findings
+That changes the moment an order is late. On time, 9% of reviews give 1 or 2 stars. Late, it's 62%. Even one to three days late triples the share of bad reviews.
+
+A lot of the lateness starts with the seller. Olist gives each seller a deadline to hand the parcel to the courier. When they miss it, the order is late 21% of the time, against 5% when they don't, and those orders account for 28% of all late deliveries.
+
+Two other things make it worse:
+
+- Orders split across several sellers get 1 or 2 stars 47% of the time, against 13% for a single item. Several sellers usually means several parcels, arriving on different days. For orders that arrive on time, the most common complaint is a wrong or missing item.
+- Distance. Customers within 100 km of the seller wait about 6 days. Over 2,000 km it's 21 days, 12% arrive late, and freight adds up to 29% to the price.
+
+Hardly anyone comes back: 3% of customers ordered a second time, and that was true whether their first review was good or bad.
+
+These are patterns in the data, not proof of cause.
+
+## What I'd do about it
+
+1. Hold sellers to the handover deadline: track each seller's rate and test whether reminders or faster collections help. If every missed handover had been met, I estimate about 1,346 fewer late orders and 715 fewer bad reviews over the two years. That's a rough sizing, not a forecast.
+2. Tell customers at checkout when items will arrive separately, and give each parcel its own tracking.
+3. Try shorter delivery estimates on local routes, keep a wider margin on long ones, and check how often the new estimates are met before rolling them out.
+
+Repeat custom is a separate problem. Better delivery alone won't fix it.
+
+## Page by page
 
 | Page | Finding |
 | --- | --- |
@@ -24,16 +45,6 @@ I first worked on the [Olist dataset](https://www.kaggle.com/datasets/olistbr/br
 | [Complaints](images/08-complaints.png) | In 1-2 star reviews with a comment, late orders mostly say the item hasn't arrived (58%). On-time orders most often say an item was wrong or missing (21%). |
 | [What to fix](images/09-what-to-fix.png) | The what-if estimates about 1,346 fewer late orders and 715 fewer low reviews if all missed handovers had met the deadline, using the observed rates in this dataset. |
 
-The comparisons are observational. The what-if estimates the size of a potential improvement under the assumptions below.
-
-## What I'd recommend
-
-1. **Start with missed handovers.** Track which sellers miss their deadline and test whether reminders or faster collections reduce late deliveries.
-2. **Give each parcel its own tracking.** Tell customers at checkout when a multi-seller order is likely to arrive in separate parcels.
-3. **Test shorter delivery estimates on local routes.** Keep a wider margin on long routes and check how often the new estimates are met before rolling them out.
-
-Repeat purchases were uncommon across first-review scores. Understanding what drives repeat orders would need a separate analysis.
-
 ## What's in this repository
 
 | Path | What it is |
@@ -45,8 +56,8 @@ Repeat purchases were uncommon across first-review scores. Understanding what dr
 | [tools/](tools) | Python scripts that write the report: `build_model.py` writes the data model and DAX measures, `build_report.py` writes the theme, page backgrounds and all 84 visuals. |
 | [analysis/](analysis) | A Python notebook ([olist_deep_dive.ipynb](analysis/olist_deep_dive.ipynb)) that recomputes every figure with pandas, including distances and complaint themes. |
 | [checks/](checks) | SQL queries that rebuild the headline figures from the raw CSV files, with a script to run them. |
-| [Findings guide](docs/findings-guide.md) | Metric calculations, caveats and discussion questions. |
-| [Project notes](PROJECT_NOTES.md) | Original analysis, report rebuild and corrections. |
+| [Findings guide](docs/findings-guide.md) | How each figure is worked out, and its limits. |
+| [Project notes](PROJECT_NOTES.md) | The 2024 original, the rebuild and what it corrected. |
 
 ## How it works
 
