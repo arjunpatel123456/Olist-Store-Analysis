@@ -1,8 +1,0 @@
-# Power BI local files
-**/.pbi/localSettings.json
-**/.pbi/cache.abf
-report/*.pbix
-
-# Python
-__pycache__/
-.ipynb_checkpoints/
