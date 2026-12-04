@@ -1,0 +1,47 @@
+table Date
+	lineageTag: 1777a3a2-5a13-401a-9695-4b0ebf63cf9f
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: 95d66238-9637-4636-b26f-56c51f815155
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 7ef26463-8618-4812-8745-bdce1572d604
+		summarizeBy: none
+		sourceColumn: [Month]
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 72d70537-025f-441c-9bb8-b5860da4926c
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	/// Yes for January 2017 to August 2018. 2016 has only 329 orders and September 2018 onwards only a handful, so monthly charts use this range.
+	column 'Full months'
+		dataType: string
+		lineageTag: aa0506db-31eb-4239-819b-2738383ce308
+		summarizeBy: none
+		sourceColumn: [Full months]
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+					CALENDAR(DATE(2016, 9, 1), DATE(2018, 10, 31)),
+					"Month", DATE(YEAR([Date]), MONTH([Date]), 1),
+					"Year", YEAR([Date]),
+					"Full months", IF([Date] >= DATE(2017, 1, 1) && [Date] <= DATE(2018, 8, 31), "Yes", "No")
+				)
+

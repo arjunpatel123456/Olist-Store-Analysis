@@ -1,81 +1,98 @@
-# Olist Store Analysis
+# Olist Store Analysis: from checkout to review
 
-A four-page Power BI report on sales, delivery, reviews, customers and sellers for Olist, a Brazilian online marketplace. It uses Olist's [public dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) of about 100,000 anonymised orders from September 2016 to August 2018.
+A nine-page Power BI report that follows an Olist order from checkout to review, and finds where the experience breaks. Olist is a Brazilian online marketplace. The data is Olist's [public dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) of about 100,000 anonymised orders, September 2016 to August 2018.
 
-![Sales page](images/1-sales.png)
+![Overview page](images/01-overview.png)
+
+## The story in one paragraph
+
+Olist promises delivery in about 24 days and usually delivers in about 12, so most orders arrive early, and reviews stay high. When an order is late, even by one to three days, the share of 1 or 2 star reviews triples. Late orders get 1 or 2 stars 62% of the time, against 9% when on time. Much of the lateness starts with sellers: when a seller misses the deadline to hand the parcel to the courier, the order is late 21% of the time, against 5%. Orders split across several sellers, and customers far from their seller, fare worst. Almost no customer comes back (3%), whatever their first review said.
 
 ## Findings
 
 | Page | Finding |
 | --- | --- |
-| Sales | Item sales grew through 2017, peaked in November 2017 at R$1.01m, then held at about R$0.9m a month in 2018. The ten largest of 73 product categories made up 62% of item sales. |
-| Delivery | 93.23% of delivered orders arrived by the estimated date. The late rate ranged from 2.76% in Amazonas to 21.41% in Alagoas. |
-| Reviews | 62% of reviews for late orders gave 1 or 2 stars, against 9% for on-time orders. But late orders were only 27% of all low scores: more than half came from orders that arrived on time. |
-| Customers and sellers | Only 3.12% of customers ordered more than once. São Paulo state had 42% of customers and its sellers made 64% of item sales. |
+| [Overview](images/01-overview.png) | R$13.6m of item sales, 99,441 orders, 96,096 customers. 93.2% of delivered orders arrived on time and the average review was 4.09 out of 5. |
+| [Growth](images/02-growth.png) | Black Friday, 24 November 2017, brought 1,176 orders: 4.7 times the November daily average. Orders come mainly between 10:00 and 22:00. 67% of card payments were split into instalments. |
+| [Promise](images/03-promise.png) | The average promise was 24.4 days and the average delivery 12.5 days. The typical order arrived 12 days early. Late deliveries spiked for orders placed in November 2017 (12%) and in February and March 2018 (14% and 19%). |
+| [Reviews](images/04-reviews.png) | The share of 1-2 star reviews is about 9-12% up to the estimated date, then 32% at 1-3 days late and 68-80% beyond. Orders from several sellers get 1-2 stars 47% of the time, against 13% for single items. |
+| [Sellers](images/05-sellers.png) | Sellers missed the courier handover deadline on 9% of delivered orders. Those orders were late 20.8% of the time, against 5.4%, and started 28% of all late orders. The top 10% of 3,095 sellers made 67.5% of item sales. |
+| [Distance](images/06-distance.png) | Under 100 km from the seller, delivery takes 6.4 days and 4.5% arrive late. Over 2,000 km it takes 21.1 days and 12.0% are late. Freight adds 29% to the item price in Roraima and 14% in São Paulo. |
+| [Customers](images/07-customers.png) | Only 3.1% of customers ordered more than once. The rate is about 3% whether the first order got 1-2, 3 or 4-5 stars. |
+| [Complaints](images/08-complaints.png) | In 1-2 star reviews with a comment, late orders mostly say the item hasn't arrived (58%). On-time orders most often say an item was wrong or missing (21%). |
+| [What to fix](images/09-what-to-fix.png) | Three fixes in order of impact, with a what-if: if every missed handover had been met, about 1,346 late orders and 715 low reviews would have been avoided over the two years. |
 
-These are patterns in the data, not proven causes. Late delivery goes with low scores, but this data can't show that it causes them.
+These are patterns in the data, not proven causes. The what-if is a rough guide to the size of the prize, not a forecast.
 
 ## What I'd recommend
 
-1. **Fix late deliveries in the worst states first.** They're a small share of orders with a very high share of low scores.
-2. **Don't stop at delivery.** Most low scores came from on-time orders, so product and seller quality need checking too.
-3. **Work on repeat purchases.** With only 3% of customers coming back, growth depends almost entirely on new customers.
+1. **Hold sellers to the handover deadline.** Track each seller's handover rate, warn sellers who slip and route their orders to faster couriers.
+2. **Make split orders feel like one.** Tell customers at checkout that items arrive separately, with tracking for each parcel.
+3. **Set the delivery estimate by distance.** A shorter, honest estimate could win sales at checkout. Keep a buffer for long routes to the North and North-East, and test the change first.
 
-## The four pages
-
-| Page | Question | Screenshot |
-| --- | --- | --- |
-| Sales | What sells, and when? | [Sales](images/1-sales.png) |
-| Delivery | Are orders on time, and where are they late? | [Delivery](images/2-delivery.png) |
-| Reviews | What goes with low review scores? | [Reviews](images/3-reviews.png) |
-| Customers and sellers | Where are customers and sellers, and do customers come back? | [Customers and sellers](images/4-customers-sellers.png) |
-
-All four pages are also in [Olist Store Analysis.pdf](Olist%20Store%20Analysis.pdf).
+Loyalty is a separate problem: almost every customer bought once, whatever the service, so better delivery alone won't bring them back.
 
 ## What's in this repository
 
-| File | What it is |
+| Path | What it is |
 | --- | --- |
-| [Olist Store Analysis.pbix](Olist%20Store%20Analysis.pbix) | The report. Open it in [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (free, Windows). The data is already loaded. |
-| [Olist Store Analysis.pdf](Olist%20Store%20Analysis.pdf) | All four pages, for viewing without Power BI. |
+| [Olist Store Analysis.pbix](Olist%20Store%20Analysis.pbix) | The report, with the data loaded. Open it in [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (free, Windows). |
+| [Olist Store Analysis.pdf](Olist%20Store%20Analysis.pdf) | All nine pages, for viewing without Power BI. |
 | [images/](images) | One PNG per page. |
-| [model/measures.md](model/measures.md) | Tables, relationships, calculated columns and every DAX measure. |
-| [model/olist-theme.json](model/olist-theme.json) | The report theme. |
-| [checks/](checks) | A Python script and SQL queries that rebuild every figure in the report from the raw CSV files. |
+| [report/](report) | The same report as a Power BI project (PBIP): pages as JSON and the data model as TMDL text, so every measure and visual can be read and compared in Git. |
+| [tools/](tools) | Python scripts that write the report: `build_model.py` writes the data model and DAX measures, `build_report.py` writes the theme, page backgrounds and all 84 visuals. |
+| [analysis/](analysis) | A Python notebook ([olist_deep_dive.ipynb](analysis/olist_deep_dive.ipynb)) that recomputes every figure with pandas, including distances and complaint themes. |
+| [checks/](checks) | SQL queries that rebuild the headline figures from the raw CSV files, with a script to run them. |
+| [docs/findings-guide.md](docs/findings-guide.md) | How each figure is calculated, its limits, and questions to expect about it. |
+
+## How it works
+
+**Data model.** A star schema built in Power Query from the nine Olist CSV files. Orders is the centre. Order-level features are worked out in Power Query: days against the estimate, basket type, whether the seller met the handover deadline, the straight-line distance from customer to seller (haversine, from averaged postcode coordinates), and each customer's order number. A Date table drives the monthly charts. All figures are DAX measures in one Metrics table, grouped into display folders.
+
+**Complaint themes.** Reviews are in Portuguese. Each 1-2 star review with a comment gets one theme from key words (for example *não recebi*, "I haven't received it"). The first matching theme wins. 27% of comments fit no theme.
+
+**What-if.** A buttons slicer sets the share of missed handovers fixed. Fixed orders are assumed to be late at the rate of orders where the seller met the deadline (5.4%), and each late order avoided gets 1-2 stars at the on-time rate (9%) instead of the late rate (62%).
+
+**Design.** Page backgrounds, the theme and every visual are generated by `tools/build_report.py`. Colour carries meaning: teal for on time or good, orange for late or bad, amber for the in-between.
 
 ## Definitions
 
 - **Item sales:** the sum of item prices in Brazilian reais (R$), excluding freight, for every order status.
-- **On time:** delivered on or before the estimated delivery date. Only delivered orders with both dates count.
+- **On time:** delivered on or before the estimated delivery date, comparing dates only. Delivery figures use delivered orders that have both dates.
 - **Low score:** a review of 1 or 2 stars.
 - **Customers:** unique customer IDs (`customer_unique_id`). A repeat customer placed two or more orders.
-- 2016 and 2018 are part years. The monthly charts start in January 2017, because 2016 has only 329 orders.
+- **Handover deadline:** the `shipping_limit_date` Olist gives the seller. Missed means the parcel reached the courier after it.
+- 2016 and 2018 are part years. Monthly charts run from January 2017 to August 2018.
 
-## Checking the figures
-
-Every figure in the report was checked against the raw data with [checks/run_checks.py](checks/run_checks.py), and they all match. To run it yourself:
+## Running it yourself
 
 1. Download the dataset from [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and unzip it into one folder.
-2. Run this with Python 3.10 or later. Nothing else needs installing.
+2. **Check the figures with SQL** (Python 3.10 or later, nothing to install):
 
-```bash
-python checks/run_checks.py path/to/the/folder
-```
+   ```bash
+   python checks/run_checks.py path/to/the/folder
+   ```
 
-The queries are in [checks/figures.sql](checks/figures.sql), one for each chart or card.
+3. **Rerun the notebook** (`pip install -r requirements.txt`):
+
+   ```bash
+   python analysis/build_notebook.py path/to/the/folder
+   ```
+
+4. **Open the Power BI project.** Open `report/Olist Store Analysis.pbip`, go to Transform data > Edit parameters, set **DataFolder** to your folder (ending in `\`), and refresh. To rebuild the report from code, close Power BI Desktop and run `python tools/build_model.py` and `python tools/build_report.py`.
 
 ## How this was made
 
-I built the original Olist analysis and dashboards in 2024 on the Generation UK & Ireland Data Analytics Bootcamp. Those reports lived in the bootcamp's Power BI workspace, which I can no longer open, so in December 2026 I had the report rebuilt as the single file in this repository.
+I built the original Olist analysis and dashboards in 2024 on the Generation UK & Ireland Data Analytics Bootcamp. Those reports lived in the bootcamp's Power BI workspace, which I can no longer open. In December 2026 I had the report rebuilt and extended into this version.
 
-The rebuild was AI-assisted. Claude, Anthropic's AI assistant, built the data model, measures and pages in Power BI Desktop to my brief and wrote the checks. I set the questions, reviewed the pages and approved the findings.
+The rebuild was AI-assisted. Claude, Anthropic's AI assistant, wrote the data model, measures, page generator, notebook and checks, and built the pages in Power BI Desktop to my brief. I set the direction, reviewed every page and approved the findings. Every figure in the report was matched between DAX in Power BI and pandas in the notebook, and the headline figures were also rebuilt in SQL.
 
 The rebuild also corrected two claims from the 2024 version:
 
 | 2024 version | Rebuild |
 | --- | --- |
 | An 85% delivery success rate | 93.23% of delivered orders with both dates arrived on time. The 85% figure couldn't be reproduced. |
-| Late delivery caused most negative reviews | Late orders were far more likely to get a low score, but they were only 27% of low scores, and the data can't prove cause. |
+| Late delivery caused most negative reviews | Late orders were far more likely to get a low score, but most low scores came from orders that arrived on time, and the data can't prove cause. |
 
 ## Data and licence
 
@@ -83,6 +100,7 @@ The data belongs to Olist and is published on Kaggle under [CC BY-NC-SA 4.0](htt
 
 ## Limits
 
-- Review text isn't analysed. Scores are grouped by star rating only.
-- Payments aren't used. They include freight and other charges, so they total more than item sales (R$16.0m against R$13.6m).
-- Customer location is the state on the customer record. 39 customers appear in two states and count in both, so the state shares add up to slightly more than 100%.
+- Distances are straight lines between the average coordinates of postcode prefixes, not road distances.
+- Key-word themes are approximate, and only cover 1-2 star reviews that have a comment.
+- The data can't show sales lost to long delivery estimates, or why customers didn't come back.
+- Customer location is the state on the customer record.

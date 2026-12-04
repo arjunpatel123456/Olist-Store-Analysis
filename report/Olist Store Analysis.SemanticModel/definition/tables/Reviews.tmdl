@@ -1,0 +1,65 @@
+table Reviews
+	lineageTag: 7a2347c0-0d17-42cf-873e-8f17596ba389
+
+	column order_id
+		dataType: string
+		lineageTag: b2880fa1-33cf-4bc0-97c0-1580edb4f871
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e4adc5c-bce1-4377-802f-bd6103af2d21
+		summarizeBy: none
+		sourceColumn: review_score
+
+	column 'Complaint theme'
+		dataType: string
+		lineageTag: 7476c611-8a31-4a2f-9814-204f28a25d8b
+		summarizeBy: none
+		sourceColumn: Complaint theme
+		sortByColumn: 'Theme order'
+
+	column 'Score group' = SWITCH(TRUE(), Reviews[review_score] <= 2, "Negative (1-2)", Reviews[review_score] = 3, "Neutral (3)", "Positive (4-5)")
+		dataType: string
+		lineageTag: 6c404730-61b4-4e32-9886-ff93d51fc098
+		summarizeBy: none
+
+	column 'Theme order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7ecf2585-c45c-4d6a-abc1-36ed4134cbea
+		summarizeBy: none
+		sourceColumn: Theme order
+
+	partition Reviews = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "olist_order_reviews_dataset.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Blanks = Table.TransformColumns(Headers, {}, each if _ = "" then null else _),
+					Types = Table.TransformColumnTypes(Blanks, {{"review_score", Int64.Type}}, "en-US"),
+					// Themes for 1-2 star reviews with a comment: the first theme whose words appear wins.
+					// Text is lower-cased and Portuguese accents are removed first, so "Não recebi" matches "nao receb".
+					Themes = {{"Not received", {"nao receb", "nao chegou", "nao foi entregue", "nao entreg", "ainda nao", "nunca chegou", "nao recebi", "aguardando"}}, {"Late", {"atras", "demor", "prazo"}}, {"Wrong or missing item", {"errad", "diferente", "outro produto", "faltou", "falta", "faltando", "incomplet", "veio so", "veio apenas", "nao veio", "somente um", "apenas um", "apenas 1"}}, {"Damaged or faulty", {"defeit", "quebrad", "danific", "nao funciona", "parou de funcionar", "estragad", "avariad", "amassad", "riscad"}}, {"Poor quality", {"qualidade", "material", "fraco", "fragil", "pessimo produto", "nao gostei"}}, {"Refunds and contact", {"devol", "reembols", "estorno", "dinheiro", "atendimento", "contato", "resposta", "cancel", "troca"}}},
+					Accents = {{"á", "a"}, {"à", "a"}, {"â", "a"}, {"ã", "a"}, {"ä", "a"}, {"é", "e"}, {"è", "e"}, {"ê", "e"}, {"ë", "e"}, {"í", "i"}, {"ì", "i"}, {"î", "i"}, {"ï", "i"}, {"ó", "o"}, {"ò", "o"}, {"ô", "o"}, {"õ", "o"}, {"ö", "o"}, {"ú", "u"}, {"ù", "u"}, {"û", "u"}, {"ü", "u"}, {"ç", "c"}},
+					Plain = (t as text) as text => List.Accumulate(Accents, Text.Lower(t), (s, p) => Text.Replace(s, p{0}, p{1})),
+					Theme = Table.AddColumn(Types, "Complaint theme", each
+						if [review_score] <= 2 and [review_comment_message] <> null and Text.Trim([review_comment_message]) <> "" then
+							let
+								t = Plain([review_comment_message]),
+								Match = List.First(List.Select(Themes, (th) => List.AnyTrue(List.Transform(th{1}, (w) => Text.Contains(t, w)))), null)
+							in
+								if Match = null then "Other" else Match{0}
+						else null, type nullable text),
+					ThemeNames = List.Transform(Themes, each _{0}) & {"Other"},
+					ThemeOrder = Table.AddColumn(Theme, "Theme order", each if [Complaint theme] = null then null else List.PositionOf(ThemeNames, [Complaint theme]) + 1, Int64.Type),
+					Kept = Table.SelectColumns(ThemeOrder, {"order_id", "review_score", "Complaint theme", "Theme order"})
+				in
+					Kept
+
+	annotation PBI_ResultType = Table
+

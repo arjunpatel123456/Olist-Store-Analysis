@@ -1,0 +1,66 @@
+table Sellers
+	lineageTag: d667abab-d510-41aa-b6d1-68f56a4fc432
+
+	column seller_id
+		dataType: string
+		lineageTag: e1e2c5af-0b32-4137-a6b3-dd5ab8edaf72
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_zip_code_prefix
+		dataType: string
+		lineageTag: 0fd0c9ff-35f6-4b44-9c83-278c48101f3b
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+	column seller_city
+		dataType: string
+		lineageTag: 8b9f5161-5378-4c32-b43b-28dfa455341b
+		summarizeBy: none
+		sourceColumn: seller_city
+
+	column seller_state
+		dataType: string
+		lineageTag: 3a176833-f6de-49dc-b835-cca85a3405af
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column 'Seller sales'
+		dataType: double
+		formatString: #,0
+		lineageTag: 4cb420e1-9768-4371-84d8-70dcd6ccfa4b
+		summarizeBy: none
+		sourceColumn: Seller sales
+
+	column 'Sales rank'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 911d834c-2327-4c60-a93b-8db7c17152ba
+		summarizeBy: none
+		sourceColumn: Sales rank
+
+	column 'Sales percentile'
+		dataType: int64
+		formatString: 0
+		lineageTag: dbf129ad-1a56-4a70-8ea9-3669fbb19352
+		summarizeBy: none
+		sourceColumn: Sales percentile
+
+	partition Sellers = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "olist_sellers_dataset.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Items = Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & "olist_order_items_dataset.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]), {{"price", type number}}, "en-US"),
+					Sales = Table.Group(Items, {"seller_id"}, {{"Seller sales", each List.Sum([price]), type number}}),
+					Joined = Table.ExpandTableColumn(Table.NestedJoin(Headers, {"seller_id"}, Sales, {"seller_id"}, "s", JoinKind.LeftOuter), "s", {"Seller sales"}),
+					Sorted = Table.Sort(Joined, {{"Seller sales", Order.Descending}, {"seller_id", Order.Ascending}}),
+					Ranked = Table.AddIndexColumn(Sorted, "Sales rank", 1, 1, Int64.Type),
+					// Percentile 1 = the top 1% of sellers by item sales.
+					Percentile = Table.AddColumn(Ranked, "Sales percentile", each Number.RoundUp([Sales rank] / Table.RowCount(Ranked) * 100), Int64.Type)
+				in
+					Percentile
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,34 @@
+relationship reviews_orders
+	fromColumn: Reviews.order_id
+	toColumn: Orders.order_id
+
+relationship items_orders
+	fromColumn: Items.order_id
+	toColumn: Orders.order_id
+
+relationship payments_orders
+	fromColumn: Payments.order_id
+	toColumn: Orders.order_id
+
+relationship orders_customers
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Customers.customer_id
+	toColumn: Orders.customer_id
+
+relationship items_products
+	fromColumn: Items.product_id
+	toColumn: Products.product_id
+
+relationship items_sellers
+	fromColumn: Items.seller_id
+	toColumn: Sellers.seller_id
+
+relationship products_categories
+	fromColumn: Products.product_category_name
+	toColumn: Categories.product_category_name
+
+relationship orders_date
+	fromColumn: Orders.'Purchase date'
+	toColumn: Date.Date
+

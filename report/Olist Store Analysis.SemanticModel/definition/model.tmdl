@@ -1,0 +1,28 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder","Zip","OrderItemStats","CustomerStats","OrderReviews","Orders","Items","Reviews","Customers","Sellers","Categories","Products","Payments"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Metrics
+ref table Orders
+ref table Items
+ref table Reviews
+ref table Customers
+ref table Sellers
+ref table Products
+ref table Categories
+ref table Payments
+ref table Date
+ref table 'Handover fix'
+
