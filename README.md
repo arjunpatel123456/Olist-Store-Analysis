@@ -85,7 +85,7 @@ Loyalty is a separate problem: almost every customer bought once, whatever the s
 
 I built the original Olist analysis and dashboards in 2024 on the Generation UK & Ireland Data Analytics Bootcamp. Those reports lived in the bootcamp's Power BI workspace, which I can no longer open. In December 2026 I had the report rebuilt and extended into this version.
 
-The rebuild was AI-assisted. Claude, Anthropic's AI assistant, wrote the data model, measures, page generator, notebook and checks, and built the pages in Power BI Desktop to my brief. I set the direction, reviewed every page and approved the findings. Every figure in the report was matched between DAX in Power BI and pandas in the notebook, and the headline figures were also rebuilt in SQL.
+The rebuild was AI-assisted: an AI assistant wrote the data model, measures, page generator, notebook and checks, and built the pages in Power BI Desktop to my brief. I set the direction, reviewed every page and approved the findings. Every figure in the report was matched between DAX in Power BI and pandas in the notebook, and the headline figures were also rebuilt in SQL.
 
 The rebuild also corrected two claims from the 2024 version:
 
