@@ -1,6 +1,6 @@
 # Olist Store Analysis
 
-I wanted to find out where an online marketplace loses its customers, so I followed orders from checkout to review. I first worked on the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) on my data analytics bootcamp in 2024. This nine-page Power BI report covers 99,441 orders from September 2016 to August 2018.
+I built the first analysis and dashboards for the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) during my data analytics bootcamp in 2024. For this nine-page Power BI rebuild, I set the brief and reviewed each page and the findings. The report follows 99,441 orders from September 2016 to August 2018 and shows how customer ratings varied with delivery delays.
 
 [View the report PDF](Olist%20Store%20Analysis.pdf) · [Open the Power BI file](Olist%20Store%20Analysis.pbix) · [Read the findings guide](docs/findings-guide.md)
 
