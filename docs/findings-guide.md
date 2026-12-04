@@ -90,4 +90,4 @@ Olist over-promises on time: it quotes about 24 days and delivers in about 12. T
 
 - **How did you check the numbers?** Every report figure was matched between DAX in Power BI and pandas in the notebook. The headline figures were also rebuilt in SQL (`checks/`).
 - **What's PBIP?** Power BI's project format: the report and model are saved as text files, so changes can be reviewed in Git.
-- **Was AI used?** Yes. The rebuild was AI-assisted; the README explains who did what.
+- **Was AI used?** Yes. The [project notes](../PROJECT_NOTES.md) describe the scope of the assistance and review.
