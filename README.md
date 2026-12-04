@@ -1,6 +1,6 @@
 # Olist Store Analysis
 
-A nine-page Power BI report on delivery performance, seller handovers and customer reviews in Olist’s Brazilian marketplace. It analyses Olist’s [public dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) of 99,441 orders placed from September 2016 to August 2018.
+I first worked on the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) during my data analytics bootcamp. This nine-page Power BI report follows 99,441 orders from September 2016 to August 2018. It looks at which orders arrived late, where sellers missed handover deadlines, and how customers rated the experience.
 
 [View the report PDF](Olist%20Store%20Analysis.pdf) · [Open the Power BI file](Olist%20Store%20Analysis.pbix) · [Read the findings guide](docs/findings-guide.md)
 
@@ -28,9 +28,9 @@ The comparisons are observational. The what-if estimates the size of a potential
 
 ## What I'd recommend
 
-1. **Hold sellers to the handover deadline.** Track each seller's handover rate, warn sellers who slip and route their orders to faster couriers.
-2. **Make split orders feel like one.** Tell customers at checkout that items arrive separately, with tracking for each parcel.
-3. **Set the delivery estimate by distance.** A shorter, honest estimate could win sales at checkout. Keep a buffer for long routes to the North and North-East, and test the change first.
+1. **Start with missed handovers.** Track which sellers miss their deadline and test whether reminders or faster collections reduce late deliveries.
+2. **Give each parcel its own tracking.** Tell customers at checkout when a multi-seller order is likely to arrive in separate parcels.
+3. **Test shorter delivery estimates on local routes.** Keep a wider margin on long routes and check how often the new estimates are met before rolling them out.
 
 Repeat purchases were uncommon across first-review scores. Understanding what drives repeat orders would need a separate analysis.
 
